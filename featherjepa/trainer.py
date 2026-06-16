@@ -79,7 +79,8 @@ class FeatherTrainer:
         )
         self.state = TrainState()
         self.scheduler = RuntimeScheduler(model.config)
-        self.scaler = torch.cuda.amp.GradScaler(
+        self.scaler = torch.amp.GradScaler(
+            "cuda",
             enabled=train_config.mixed_precision and self.device.type == "cuda"
         )
 

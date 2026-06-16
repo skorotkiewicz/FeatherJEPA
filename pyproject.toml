@@ -11,8 +11,8 @@ requires-python = ">=3.11,<3.12"
 dependencies = []
 
 [project.optional-dependencies]
-cpu = ["torch>=2.3"]
-gpu = ["torch>=2.3"]
+cpu = ["numpy>=1.26", "torch>=2.3"]
+gpu = ["numpy>=1.26", "torch>=2.3"]
 
 [project.scripts]
 featherjepa = "featherjepa.cli:main"
