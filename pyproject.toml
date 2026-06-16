@@ -7,11 +7,39 @@ name = "featherjepa"
 version = "0.1.0"
 description = "Reference implementation of an elastic multimodal JEPA architecture"
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = ["torch>=2.3"]
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[project.optional-dependencies]
+cpu = ["torch>=2.3"]
+gpu = ["torch>=2.3"]
 
 [project.scripts]
 featherjepa = "featherjepa.cli:main"
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cpu" },
+    { extra = "gpu" },
+  ],
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
 
 [tool.setuptools.packages.find]
 include = ["featherjepa*"]

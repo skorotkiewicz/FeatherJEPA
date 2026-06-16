@@ -29,18 +29,26 @@ models, and scale presets upward when hardware and data are available.
 
 ## Install
 
+This project targets Python 3.11.
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+uv venv --python 3.11
+uv sync --extra cpu
+```
+
+For CUDA GPU wheels, use:
+
+```bash
+uv venv --python 3.11
+uv sync --extra gpu
 ```
 
 ## Inspect Presets
 
 ```bash
-python -m featherjepa config --list
-python -m featherjepa config --preset toy
-python -m featherjepa params --preset toy
+uv run python -m featherjepa config --list
+uv run python -m featherjepa config --preset toy
+uv run python -m featherjepa params --preset toy
 ```
 
 Available presets: `toy`, `nano`, `micro`, `edge`, `pro`.
@@ -51,7 +59,7 @@ shapes and can require substantial memory.
 ## Smoke Train
 
 ```bash
-python -m featherjepa smoke --synthetic-multimodal
+uv run python -m featherjepa smoke --synthetic-multimodal
 ```
 
 This runs one tiny batch with text, image, audio, and sensor inputs and writes a
@@ -62,25 +70,25 @@ checkpoint under `runs/featherjepa-smoke/last.pt`.
 Synthetic text-only:
 
 ```bash
-python -m featherjepa train --preset toy --steps 100 --batch-size 4 --seq-len 64
+uv run python -m featherjepa train --preset toy --steps 100 --batch-size 4 --seq-len 64
 ```
 
 Synthetic multimodal:
 
 ```bash
-python -m featherjepa train --preset toy --steps 100 --synthetic-multimodal
+uv run python -m featherjepa train --preset toy --steps 100 --synthetic-multimodal
 ```
 
 Text files:
 
 ```bash
-python -m featherjepa train --preset toy --data data/train.txt --steps 1000
+uv run python -m featherjepa train --preset toy --data data/train.txt --steps 1000
 ```
 
 ## Generate
 
 ```bash
-python -m featherjepa generate runs/featherjepa/last.pt --prompt "Hello"
+uv run python -m featherjepa generate runs/featherjepa/last.pt --prompt "Hello"
 ```
 
 ## Notes
